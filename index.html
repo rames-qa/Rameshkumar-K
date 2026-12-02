@@ -861,7 +861,7 @@
 
         /* CONTACT CARD ENHANCEMENT */
         .contact-card {
-            max-width: 720px;
+            max-width: 780px;
             margin: 0 auto;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
@@ -872,19 +872,34 @@
 
         .contact-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 14px;
+            grid-template-columns: repeat(2, minmax(220px, 1fr));
+            gap: 16px;
             margin-bottom: 24px;
+            align-items: stretch;
         }
 
         .contact-item {
             background: var(--accent-soft);
             border: 1px solid var(--border-color);
             border-radius: 10px;
-            padding: 14px 16px;
+            padding: 16px 18px;
             font-size: 14px;
             font-weight: 500;
             word-break: break-word;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-align: center;
+        }
+
+        .contact-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--muted-text);
         }
 
         .contact-item a {
@@ -913,48 +928,54 @@
             border-top: 1px solid var(--border-color);
             font-size: 14px;
         }
-/* WHATSAPP CONTACT STYLING */
-.whatsapp-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    color: #25D366 !important;
-    font-weight: 700;
-    text-decoration: none;
-}
 
-.whatsapp-link:hover {
-    text-decoration: underline;
-}
+        /* WHATSAPP CONTACT STYLING */
+        .whatsapp-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #25D366 !important;
+            font-weight: 700;
+            text-decoration: none;
+        }
 
-.btn-whatsapp {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 10px 20px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 14px;
-    background: #25D366;
-    color: #0f172a;
-    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
-}
+        body.light-mode .whatsapp-link {
+            color: #15803d !important;
+        }
 
-.btn-whatsapp:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.06);
-    box-shadow: 0 8px 18px rgba(37, 211, 102, 0.42);
-}
+        .whatsapp-link:hover {
+            text-decoration: underline;
+        }
 
-.wa-icon {
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
-}
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            background: #25D366;
+            color: #0f172a;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+            box-shadow: 0 8px 18px rgba(37, 211, 102, 0.42);
+        }
+
+        .wa-icon {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
         /* TABLET & SMALL DESKTOP RESPONSIVE SIDEBAR */
         @media (max-width: 1024px) {
             .sidebar {
@@ -1041,6 +1062,10 @@
 
             .view-inner {
                 padding: 32px 16px 44px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
             }
 
             .badges-grid {
@@ -1642,28 +1667,47 @@
                 <div class="contact-card">
                     <div class="contact-grid">
                         <div class="contact-item">
-                            📞 Phone:
-                            <a href="tel:+919632758871">Available on request</a>
-                            <a href="https://wa.me/919632758871" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
-    <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.457 3.473 1.328 4.988L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0 0 19.082 4.92 9.926 9.926 0 0 0 12.031 2zm5.82 14.258c-.246.691-1.43 1.32-1.977 1.402-.508.074-1.152.105-1.859-.117-.43-.137-.98-.32-1.688-.625-2.969-1.281-4.906-4.27-5.055-4.469-.148-.199-1.207-1.605-1.207-3.063 0-1.457.762-2.172 1.031-2.469.27-.297.59-.371.785-.371.195 0 .391.004.563.012.18.008.422-.07.66.504.246.59.836 2.039.91 2.188.074.148.125.32.023.52-.102.199-.152.32-.301.492-.148.172-.312.383-.445.516-.148.148-.305.309-.133.605.172.297.766 1.262 1.645 2.043 1.133 1.008 2.086 1.32 2.383 1.469.297.148.469.125.641-.074.172-.199.738-.859.934-1.156.195-.297.391-.246.66-.148.27.098 1.719.812 2.012.961.297.148.492.223.566.348.074.125.074.719-.172 1.41z"/>
-    </svg>
-    <span>Chat on WhatsApp</span>
-</a>
+                            <span class="contact-label">📞 Phone</span>
+                            <a href="tel:+919632758871">+91 96327 58871</a>
                         </div>
-                        
+
                         <div class="contact-item">
-                            Email:
+                            <span class="contact-label">WhatsApp</span>
+                            <a href="https://wa.me/919632758871" target="_blank" rel="noopener noreferrer" class="whatsapp-link" aria-label="Message on WhatsApp +91 96327 58871">
+                                <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.457 3.473 1.328 4.988L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0 0 19.082 4.92 9.926 9.926 0 0 0 12.031 2zm5.82 14.258c-.246.691-1.43 1.32-1.977 1.402-.508.074-1.152.105-1.859-.117-.43-.137-.98-.32-1.688-.625-2.969-1.281-4.906-4.27-5.055-4.469-.148-.199-1.207-1.605-1.207-3.063 0-1.457.762-2.172 1.031-2.469.27-.297.59-.371.785-.371.195 0 .391.004.563.012.18.008.422-.07.66.504.246.59.836 2.039.91 2.188.074.148.125.32.023.52-.102.199-.152.32-.301.492-.148.172-.312.383-.445.516-.148.148-.305.309-.133.605.172.297.766 1.262 1.645 2.043 1.133 1.008 2.086 1.32 2.383 1.469.297.148.469.125.641-.074.172-.199.738-.859.934-1.156.195-.297.391-.246.66-.148.27.098 1.719.812 2.012.961.297.148.492.223.566.348.074.125.074.719-.172 1.41z"/>
+                                </svg>
+                                <span>+91 96327 58871</span>
+                            </a>
+                        </div>
+
+                        <div class="contact-item">
+                            <span class="contact-label">Email</span>
                             <a href="https://mail.google.com/mail/?view=cm&fs=1&to=rameshkumar93.68@gmail.com" target="_blank" rel="noopener noreferrer">rameshkumar93.68@gmail.com</a>
                         </div>
-                        <div class="contact-item">Location: Bangalore, Karnataka, India</div>
+
+                        <div class="contact-item">
+                            <span class="contact-label">Location</span>
+                            <span>Bangalore, Karnataka, India</span>
+                        </div>
                     </div>
+
                     <div class="contact-actions">
                         <a href="https://raw.githubusercontent.com/rames-qa/Rameshkumar-K/main/Ramesh%20-%20Kumar.K.pdf"
                            download="Ramesh_Kumar_Resume.pdf"
                            data-resume-download
                            class="btn">
                            Download Resume
+                        </a>
+
+                        <a href="https://wa.me/919632758871"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-whatsapp">
+                            <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.457 3.473 1.328 4.988L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0 0 19.082 4.92 9.926 9.926 0 0 0 12.031 2zm5.82 14.258c-.246.691-1.43 1.32-1.977 1.402-.508.074-1.152.105-1.859-.117-.43-.137-.98-.32-1.688-.625-2.969-1.281-4.906-4.27-5.055-4.469-.148-.199-1.207-1.605-1.207-3.063 0-1.457.762-2.172 1.031-2.469.27-.297.59-.371.785-.371.195 0 .391.004.563.012.18.008.422-.07.66.504.246.59.836 2.039.91 2.188.074.148.125.32.023.52-.102.199-.152.32-.301.492-.148.172-.312.383-.445.516-.148.148-.305.309-.133.605.172.297.766 1.262 1.645 2.043 1.133 1.008 2.086 1.32 2.383 1.469.297.148.469.125.641-.074.172-.199.738-.859.934-1.156.195-.297.391-.246.66-.148.27.098 1.719.812 2.012.961.297.148.492.223.566.348.074.125.074.719-.172 1.41z"/>
+                            </svg>
+                            <span>Chat on WhatsApp</span>
                         </a>
 
                         <a href="https://www.linkedin.com/in/ramesh-kumar-k-2a3b7b1bb"
